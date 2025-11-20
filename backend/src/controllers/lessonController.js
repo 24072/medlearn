@@ -13,7 +13,7 @@ exports.getLessonsByCourse = async (req, res) => {
     }
 
     const lessons = await Lesson.find({ courseId })
-      .select('-3dModels') // Exclude large 3D models from list view
+      .select('-"3dModels"') // Exclude large 3D models from list view
       .sort({ order: 1 });
 
     res.json({
@@ -52,7 +52,8 @@ exports.getLessonById = async (req, res) => {
 // Create new lesson (instructor only)
 exports.createLesson = async (req, res) => {
   try {
-    const { courseId, title, description, videoUrl, duration, resources, 3dModels } = req.body;
+    const { courseId, title, description, videoUrl, duration, resources } = req.body;
+    const thirdDModels = req.body['3dModels'];
     const instructorId = req.user.id;
 
     // Verify course exists and user is instructor
@@ -75,7 +76,7 @@ exports.createLesson = async (req, res) => {
       videoUrl,
       duration,
       resources: resources || [],
-      '3dModels': 3dModels || [],
+      '3dModels': thirdDModels || [],
       order: lessonCount + 1,
       createdAt: new Date()
     });
@@ -100,7 +101,8 @@ exports.createLesson = async (req, res) => {
 exports.updateLesson = async (req, res) => {
   try {
     const { lessonId } = req.params;
-    const { title, description, videoUrl, duration, resources, '3dModels': models } = req.body;
+    const { title, description, videoUrl, duration, resources } = req.body;
+    const models = req.body['3dModels'];
     const instructorId = req.user.id;
 
     const lesson = await Lesson.findById(lessonId);
