@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #F9FAFC;
+  color: #1C1C1C;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 117, 169, 0.1);
+  border-radius: 25px;
+}
+
+.glass-dark {
+  background: rgba(28, 28, 28, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 196, 204, 0.1);
+  border-radius: 25px;
+}
+
+/* Smooth transitions */
+button, a, input {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E8F9FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0075A9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #005a85;
+}
+
+/* Medical gradient */
+.gradient-medical {
+  background: linear-gradient(135deg, #0075A9 0%, #00C4CC 100%);
+}
+
+.gradient-medical-subtle {
+  background: linear-gradient(135deg, #E8F9FF 0%, #F9FAFC 100%);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse glow animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba(0, 196, 204, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(0, 196, 204, 0.4);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ECG line animation */
+@keyframes ecg {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-ecg {
+  animation: ecg 3s linear infinite;
+  stroke-dasharray: 1000;
+}

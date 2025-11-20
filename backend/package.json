@@ -1,0 +1,51 @@
+{
+  "name": "medical-learning-backend",
+  "version": "1.0.0",
+  "description": "Premium Medical Learning & Healthcare Platform Backend",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:prod": "NODE_ENV=production node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": [
+    "medical",
+    "learning",
+    "healthcare",
+    "courses",
+    "ai"
+  ],
+  "author": "Medical Platform Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "dotenv": "^16.3.1",
+    "jsonwebtoken": "^9.0.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "multer": "^1.4.5-lts.1",
+    "axios": "^1.5.0",
+    "stripe": "^12.15.0",
+    "razorpay": "^2.9.1",
+    "nodemailer": "^6.9.6",
+    "firebase-admin": "^11.11.1",
+    "openai": "^3.3.0",
+    "@google-cloud/aiplatform": "^3.15.0",
+    "socket.io": "^4.7.2",
+    "redis": "^4.6.10",
+    "express-validator": "^7.0.0",
+    "helmet": "^7.0.0",
+    "express-rate-limit": "^6.10.0",
+    "aws-sdk": "^2.1437.0",
+    "cloudinary": "^1.33.0",
+    "twilio": "^3.83.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3"
+  }
+}
